@@ -1,4 +1,3 @@
-# Timer
 Timer starts whenever the player stops being on the ground or leaves the start zone while being on the ground. The player must also not be in any race that is in the countdown period to start the timer.
 Timer increments by one tick whenever the player's PostThink function is called, which should be called every tick.
 
