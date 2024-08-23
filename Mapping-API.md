@@ -2,7 +2,7 @@
 
 ## Mapping API FGD
 
-For the following features you will need the [mapping api FGD (csgo_internal.fgd)](https://github.com/KZGlobalTeam/cs2kz-metamod/blob/mapping-api/mapping_api/game/csgo_core/csgo_internal.fgd) file.
+For the following features you will need the [mapping api FGD (csgo_internal.fgd)](https://raw.githubusercontent.com/KZGlobalTeam/cs2kz-metamod/mapping-api/mapping_api/game/csgo_core/csgo_internal.fgd) file.
 
 After opening the above link for the .fgd, right click on the page and click `Save As` and save it to somewhere safe. Make sure to change the file extension to `.fgd` if it's `.fgd.txt` or something else, otherwise hammer won't be able to open it.
 
