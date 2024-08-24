@@ -26,13 +26,15 @@ In CS2 KZ there is no "main" course or track on a map. A map can have multiple e
 
 #### To make a course descriptor:
 
-- Create an `info_target_server_only` entity.
-- Enable the `KZ | Is Course Descriptor` checkbox.
-- Give the entity a `Name` aka targetname, which is how other entities will find it, for example `binguscourse`.
-- Give the course a nice `Course Name` under the `KZ | Course Descriptor` tree, for example `Best Bingus Bever`.
-- If you're creating multiple courses, make sure the `Course Number`s are unique
-- Enable or disable any attributes you want.
-- Done!
+1. Create an `info_target_server_only` entity.
+2. Enable the `KZ | Is Course Descriptor` checkbox.
+3. Give the entity a `Name` aka targetname, which is how other entities will find it, for example `binguscourse`.
+4. Give the course a nice `Course Name` under the `KZ | Course Descriptor` tree, for example `Best Bingus Bever`.
+5. If you're creating multiple courses, make sure the `Course Number`s are unique
+6. Enable or disable any attributes you want.
+7. Done!
+
+![image](https://github.com/user-attachments/assets/af8e50b0-7735-484b-92ae-261cd20b1897)
 
 Next you will need to make start and end zones.
 
@@ -100,31 +102,30 @@ Course starts mark where players will be teleported when using the following com
 
 ## Teleport Triggers
 
-![Entity Properties](https://bitbucket.org/repo/AgXpoxL/images/837425061-mapping_api_entity_properties.png)
+- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
+- Select `General Teleport` from the `KZ | Trigger Type` dropdown.
+- Set `Destination` in the `KZ | Teleport` section to the entity you want to teleport the player to.
+- Optionally change `Delay` - This makes it so the player gets teleported to the destination only after they've been in the trigger this long.
+- Optionally change `Use Destination Angles` from the default `Yes` if you don't want players to get their angles changed to the destination entity's.
+- Optionally change `Reset Speed` from the default `Yes` if you want players to keep their speed when you get teleported.
+- Optionally change `Reorient Player` - When teleported, it rotates the player's velocity and yaw by the teleport destination's yaw angle. The pitch angle will remain unchanged. This overrides the value of 'Use Destination Angles'.
+- Optionally change `Relative To Trigger Origin` - Gets the offset of the player to this trigger, then teleports the player to the destination with that offset added. If `Reorient Player` is enabled, then the offset is rotated by the destination entity's yaw. Changing the destination yaw will cause visible lag when moving your mouse.
 
 All the parameters are also well explained inside hammer.
 
-- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
-- Name the entity as
-	- `climb_teleport`
-- Set `KZ | Teleport | Destination` to the entity you want to teleport the player to.
-- Optionally change `KZ | Teleport | Delay` - This makes it so the player gets teleported to the destination only after they've been in the trigger this long.
-- Optionally change `KZ | Teleport | Use Destination Angles` from the default `Yes` if you don't want players to get their angles changed to the destination entity's.
-- Optionally change `KZ | Teleport | Reset Speed` from the default `Yes` if you want players to keep their speed when you get teleported.
-- Optionally change `KZ | Teleport | Reorient Player` - When teleported, it rotates the player's velocity and yaw by the teleport destination's yaw angle. The pitch angle will remain unchanged. This overrides the value of 'Use Destination Angles'.
-- Optionally change `KZ | Teleport | Relative To Trigger Origin` - Gets the offset of the player to this trigger, then teleports the player to the destination with that offset added. If `Reorient Player` is enabled, then the offset is rotated by the destination entity's yaw. Changing the destination yaw will cause visible lag when moving your mouse.
+![image](https://github.com/user-attachments/assets/5a77240b-62ec-4f12-825a-3802659a436f)
 
 ### Bhop triggers
 
-Bhop triggers share the same setup with teleport triggers just above, with a few extra steps.
+Bhop triggers share a similar setup with teleport triggers just above, with a few extra steps.
 
 #### To implement bhop triggers, the following are required:
 
-- Change the `KZ | Teleport | Type` parameter to one of the following:
+- Change the `KZ | Trigger Type` parameter to one of the following:
 	- `Multi Bhop`
 	- `Single Bhop`
 	- `Sequential Bhop`
-- Change `KZ | Teleport | Delay` - **IMPORTANT:** The teleport delay for bhops starts when you touch the ground inside the trigger, instead of when you touch the trigger. 0.1 is a very common value. The minimum delay is 0.08 for bhop triggers. Read more below:
+- Change `KZ | Teleport | Delay` - **IMPORTANT:** The teleport delay for bhops starts when you touch the ground inside the trigger, instead of when you touch the trigger. 0.1 is a very common value. The minimum delay is 0.1 for bhop triggers. Read more below:
 
 #### Important information
 
@@ -134,7 +135,7 @@ Bhop triggers share the same setup with teleport triggers just above, with a few
 - Single and sequential bhops get automatically reset if you touch the ground or a ladder without touching any single/sequential bhop triggers (touching multibhop triggers will automatically reset as well).
 - Single bhops also get reset when you touch a bhop trigger that isn't a single bhop.
 
-If you need to reset bhop triggers manually, then you can use the `climb_bhop_reset` trigger.
+If you need to reset bhop triggers manually, you can use the `Single bhop reset` trigger type.
 
 **IMPORTANT:** You will almost never need to use `climb_bhop_reset` because resetting happens automatically.
 
@@ -147,45 +148,24 @@ If you need to reset bhop triggers manually, then you can use the `climb_bhop_re
 
 ## Other triggers
 
-### climb_anti_pause
+### KZ | Trigger Type: Modifiers
 
-- Disables pausing while in the trigger. Only works when the timer is running.
+Activates multiple different modifiers for the player.
 
-#### To implement this, the following is required:
+- Disable Pausing: Disables pausing while inside this trigger.
+- Disable Checkpoints: Disables creating checkpoints inside this trigger.
+- Disable Teleports: Disables teleporting to checkpoints inside this trigger.
+- Disable Jumpstats: Disables registering jumpstats inside this trigger.
+- Enable Slide: Makes every surface surfable, even floors.
 
-- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
-- Name the entity as `climb_anti_pause`
+### KZ | Trigger Type: Anti Bhop
 
-
-### climb_anti_checkpoint
-
-- Disables checkpoints while in the trigger. Only works when the timer is running.
-
-#### To implement this, the following is required:
-
-- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
-- Name the entity as `climb_anti_checkpoint`
-
-### climb_anti_bhop
-
-![Anti Bhop Time](https://bitbucket.org/repo/AgXpoxL/images/1486821416-mapping_api_anti_bhop_time.png)
+- Optionally change `Time` in the `KZ | Anti Bhop` section - A delay of 0 means that jumping is always disabled in this trigger. The delay timer starts when you're on the ground inside the trigger.
 
 - Disables jumping while on the ground and in the trigger.
-- Info for advanced users: jumping is also always disabled while in the air and in the trigger to prevent some jumpbugs.
+TODO: is it affected by jumpbug in cs2?
 - **WARNING! This trigger can be bypassed by a jumpbug and lag. You have to make this trigger at least 16 units thick to prevent that.**
+TODO: is it affected by triggerhopping in cs2?
 - **WARNING! It can also be bypassed by jumping into a teleport trigger and bhopping when you get TP'd (also called triggerhopping). This happens if the teleport destination is inside an antibhop trigger and the destination is 2 units or less above the ground. To fix this, make sure that the teleport destination is 4 units or more above the ground!**
 
-#### To implement this, the following is required:
-
-- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
-- Name the entity as `climb_anti_bhop`
-- Optionally change `KZ | Anti Bhop | Time` - A delay of 0 means that jumping is always disabled in this trigger. The delay timer starts when you're on the ground inside the trigger.
-
-### climb_anti_jumpstat
-
-- Invalidates jumpstats that are done inside the trigger.
-
-#### To implement this, the following is required:
-
-- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
-- Name the entity as `climb_anti_jumpstat`
+![image](https://github.com/user-attachments/assets/c4992e89-9c75-4606-ba02-2c37cb8d1e92)
