@@ -139,12 +139,7 @@ Bhop triggers share a similar setup with teleport triggers just above, with a fe
 
 If you need to reset bhop triggers manually, you can use the `Single bhop reset` trigger type.
 
-**IMPORTANT:** You will almost never need to use `climb_bhop_reset` because resetting happens automatically.
-
-#### To implement a bhop reset trigger, the following is required:
-
-- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/trigger_multiple "Valve Developer Wiki reference") entity.
-- Name the entity as `climb_bhop_reset`
+**IMPORTANT:** You will almost never need to use `Single bhop reset` because resetting happens automatically.
 
 ---
 
