@@ -52,6 +52,8 @@ First you need to create a [trigger_multiple](https://developer.valvesoftware.co
 - Next, expand the `KZ | Zone` tree and put the targetname of your course descriptor entity in `Course Descriptor`, for example `binguscourse`.
 - You're done!
 
+![image](https://github.com/user-attachments/assets/4d54a446-730d-4e42-9fe6-38e5e1eb2ea1)
+
 #### Things to keep in mind:
 
 TODO: course start positions
