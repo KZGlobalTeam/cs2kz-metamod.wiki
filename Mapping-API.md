@@ -165,9 +165,7 @@ Activates multiple different modifiers for the player.
 - Optionally change `Time` in the `KZ | Anti Bhop` section - A delay of 0 means that jumping is always disabled in this trigger. The delay timer starts when you're on the ground inside the trigger.
 
 - Disables jumping while on the ground and in the trigger.
-TODO: is it affected by jumpbug in cs2?
 - **WARNING! This trigger can be bypassed by a jumpbug and lag. You have to make this trigger at least 16 units thick to prevent that.**
-TODO: is it affected by triggerhopping in cs2?
 - **WARNING! It can also be bypassed by jumping into a teleport trigger and bhopping when you get TP'd (also called triggerhopping). This happens if the teleport destination is inside an antibhop trigger and the destination is 2 units or less above the ground. To fix this, make sure that the teleport destination is 4 units or more above the ground!**
 
 ![image](https://github.com/user-attachments/assets/c4992e89-9c75-4606-ba02-2c37cb8d1e92)
