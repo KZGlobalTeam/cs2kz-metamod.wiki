@@ -145,6 +145,12 @@ If you need to reset bhop triggers manually, you can use the `Single bhop reset`
 
 ## Other triggers
 
+### KZ | Trigger Type: Reset Checkpoints
+
+Resets the player's checkpoints when they enter this trigger.
+
+// TODO: remove this? kinda icky ew ew
+
 ### KZ | Trigger Type: Modifiers
 
 Activates multiple different modifiers for the player.
