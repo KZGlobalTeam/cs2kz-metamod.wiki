@@ -8,7 +8,7 @@ After opening the above link for the .fgd, right click on the page and click `Sa
 
 Put `csgo_internal.fgd` in the `/steamapps/common/Counter-Strike Global Offensive/game/csgo_core/` folder.
 
-
+Maps made without Mapping API's FGD will automatically use course "Main" with "Default" descriptor. It is highly recommended to use Mapping API FGD to benefit from CS2KZ custom features.
 
 ## Updating
 
@@ -54,9 +54,9 @@ First you need to create a [trigger_multiple](https://developer.valvesoftware.co
 
 ![image](https://github.com/user-attachments/assets/4d54a446-730d-4e42-9fe6-38e5e1eb2ea1)
 
-#### Things to keep in mind:
+- **Note**: Without Mapping API FGD, start zone and end zone can be defined using trigger_multiple named "timer_startzone" and "timer_endzone" respectively.
 
-TODO: course start positions
+#### Things to keep in mind:
 
 - UNFINISHED: Timer zones can act as [Course starts](#markdown-header-course-starts)
 	- Entering a **start** timer zone will stop the player's current timer.
@@ -84,23 +84,21 @@ Once again, first you need to create a [trigger_multiple](https://developer.valv
 
 ---
 
-## TODO: UNFINISHED, SKIP THIS SECTION: Course starts
+## Course starts
 
-Course starts mark where players will be teleported when using the following commands:
+Course starts mark where players will be teleported when using the !restart/!r commands. The priority is ordered as below:
 
-- `!m` command to teleport to the **main course**.
-- `!b <number>` command to teleport to the specified **bonus course**.
+- `!r <course name>` command to teleport to the mapper defined start position of the course.
+- `!r` without arguments will prefer your custom start position (!ssp), or the mapper defined start position of the current active course, or the mapper defined start position of the only course of the map (if there is only one course).
 
 #### To implement course starts, the following are required:
 
 - Create an [info_teleport_destination](https://developer.valvesoftware.com/wiki/Info_teleport_destination "Valve Developer Wiki reference") entity.
-- Name the entity as either:
-	- `climb_start` for the **main course**.
-	- `climb_bonusX_start` for a **bonus course** where X is the bonus number.
+- Name the entity as `timer_start`.
+- Mappers who use the Mapping API is required to mark the corresponding course name (maps made without fgd usage will automatically use course "Main" with "Default" descriptor)
 - Set `Pitch Yaw Roll (Y Z X)` to the angles you wish to teleport the player into.
 
 ---
-
 
 ## Teleport Triggers
 
