@@ -91,7 +91,7 @@ Course starts mark where players will be teleported when using the !restart/!r c
 - `!r <course name>` command to teleport to the mapper defined start position of the course.
 - `!r` without arguments will prefer your custom start position (!ssp), or the mapper defined start position of the current active course, or the mapper defined start position of the only course of the map (if there is only one course).
 
-#### To implement course starts, the following are required:
+To implement course starts, the following are required:
 
 - Create an [info_teleport_destination](https://developer.valvesoftware.com/wiki/Info_teleport_destination "Valve Developer Wiki reference") entity.
 - Name the entity as `timer_start`.
