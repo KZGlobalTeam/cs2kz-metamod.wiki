@@ -1,4 +1,4 @@
-# WIP, likely not fully complete.
+# WIP, documentation likely not fully complete.
 
 ## Mapping API FGD
 
