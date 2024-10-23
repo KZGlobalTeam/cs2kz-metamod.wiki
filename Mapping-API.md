@@ -29,7 +29,7 @@ In CS2 KZ there is no "main" course or track on a map. A map can have multiple e
 1. Create an `info_target_server_only` entity.
 2. Enable the `KZ | Is Course Descriptor` checkbox.
 3. Give the entity a `Name` aka targetname, which is how other entities will find it, for example `binguscourse`.
-4. Give the course a nice `Course Name` under the `KZ | Course Descriptor` tree, for example `Best Bingus Bever`.
+4. Give the course a nice `Course Name` under the `KZ | Course Descriptor` tree, for example `Best Bingus Bever`. If your map has only one course you should name it `Main`.
 5. If you're creating multiple courses, make sure the `Course Number`s are unique
 6. Enable or disable any attributes you want.
 7. Done!
