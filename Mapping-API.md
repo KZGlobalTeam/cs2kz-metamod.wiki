@@ -1,4 +1,4 @@
-# WIP, DO NOT FOLLOW THESE INSTRUCTIONS
+# WIP, likely not fully complete.
 
 ## Mapping API FGD
 
