@@ -1,6 +1,4 @@
 
-## Mapping API
-
 The Mapping API was designed with using the Mapping API FGD in mind. Some features are available without the FGD, like a basic start and end zone (can only have 1 course without the FGD), course start position, jumpstat area location, 
 
 # Features that don't use the Mapping API FGD:
