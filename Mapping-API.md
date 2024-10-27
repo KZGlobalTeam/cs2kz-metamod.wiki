@@ -189,6 +189,8 @@ If you need to reset bhop triggers manually, you can use the `Single bhop reset`
 
 Resets the player's checkpoints when they enter this trigger.
 
+Note: This does not work when the timer is not running.
+
 ### KZ | Trigger Type: Modifiers
 
 Activates multiple different modifiers for the player.
