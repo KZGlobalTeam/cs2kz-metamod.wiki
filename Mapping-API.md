@@ -1,18 +1,78 @@
-# WIP, documentation likely not fully complete.
 
-## Mapping API FGD
+## Mapping API
 
-For the following features you will need the [mapping api FGD (csgo_internal.fgd)](https://raw.githubusercontent.com/KZGlobalTeam/cs2kz-metamod/dev/mapping_api/game/csgo_core/csgo_internal.fgd) file.
+The Mapping API was designed with using the Mapping API FGD in mind. Some features are available without the FGD, like a basic start and end zone (can only have 1 course without the FGD), course start position, jumpstat area location, 
+
+# Features that don't use the Mapping API FGD:
+
+## Timer zones
+
+- Time starts when the player leaves the zone.
+- Time ends when the player enters the zone.
+
+#### To implement timer zones, the following are required:
+
+- Create a [trigger_multiple](https://developer.valvesoftware.com/wiki/Trigger_multiple "Valve Developer Community Wiki reference") entity.
+- Name the entity as either:
+	- `timer_startzone` for the **start** of the course.
+	- `timer_endzone` for the **end** of the course.
+
+#### Things to keep in mind:
+
+- **When using the Mapping API FGD, this method does not work.**
+- Only one course can be created without the Mapping API FGD.
+- Entering a **start** timer zone will stop the player's current timer.
+- Start zones can be left midair as long as a perfect bunnyhop is **not** hit.
+- I recommend that you use triggers that are 4 units thick and on the ground for more consistent timing.
+
+---
+
+## Course starts
+
+Course starts mark where players will be teleported when using the !restart/!r commands. The priority is ordered as below:
+
+- `!r <course name>` command to teleport to the mapper defined start position of the course.
+- `!r` without arguments will prefer your custom start position (!ssp), or the mapper defined start position of the current active course, or the mapper defined start position of the only course of the map (if there is only one course).
+
+To implement course starts, the following are required:
+
+- Create an [info_teleport_destination](https://developer.valvesoftware.com/wiki/Info_teleport_destination "Valve Developer Wiki reference") entity.
+- Set the entity's Name (aka targetname) to `timer_start`.
+- Set `Pitch Yaw Roll (Y Z X)` to the angles you wish to teleport the player into.
+
+**For mappers using the FGD:**
+
+You should create a course start for every course you've made.
+
+- Put the targetname of your course descriptor entity in `KZ | Course Descriptor`.
+
+---
+
+## Jumpstat Area Location
+
+There can only be one of these in a map. This works with or without the FGD.
+
+To implement the jumpstat area location, the following are required:
+
+- Create an [info_teleport_destination](https://developer.valvesoftware.com/wiki/Info_teleport_destination "Valve Developer Wiki reference") entity.
+- Set the entity's Name (aka targetname) to `timer_jumpstat_area`.
+- Set `Pitch Yaw Roll (Y Z X)` to the angles you wish to teleport the player into.
+
+---
+
+# Features using the Mapping API FGD
+
+For the following features you will need the [Mapping API FGD (csgo_internal.fgd)](https://raw.githubusercontent.com/KZGlobalTeam/cs2kz-metamod/dev/mapping_api/game/csgo_core/csgo_internal.fgd) file.
 
 After opening the above link for the .fgd, right click on the page and click `Save As` and save it to somewhere safe. Make sure to change the file extension to `.fgd` if it's `.fgd.txt` or something else, otherwise hammer won't be able to open it.
 
 Put `csgo_internal.fgd` in the `/steamapps/common/Counter-Strike Global Offensive/game/csgo_core/` folder.
 
-Maps made without Mapping API's FGD will automatically use course "Main" with "Default" descriptor. It is highly recommended to use Mapping API FGD to benefit from CS2KZ custom features.
+**NOTE:** If you previously weren't using the Mapping API FGD, you will have to remake your course's start and end zone. See below for how to make start and end zone triggers with the FGD.
 
 ## Updating
 
-When the fgd changes with a Mapping API update you'll need to repeat the steps above. When that's done, check what the new mapping API version is: it's in the first line in the `kz_mapping_api.fgd` file, something like this:
+When the fgd changes with a Mapping API update you'll need to repeat the steps above. When that's done, check what the new Mapping API version is: it's in the first line in the `kz_mapping_api.fgd` file, something like this:
 
 // KZ Mapping API Version **2**
 
@@ -22,14 +82,16 @@ After that you'll have to change the `KZ | Mapping API Version` parameter in `Ma
 
 ## Course descriptors
 
-In CS2 KZ there is no "main" course or track on a map. A map can have multiple equally "important" courses. A course descriptor defines attributes of a course, currently only the name. TODO: disable checkpoints + more features.
+In CS2 KZ there is no "main" course or track on a map. A map can have multiple equally "important" courses. A course descriptor defines attributes of a course, currently only the name.
+
+TODO: Implement course-wide disable checkpoints (doesn't work yet) + add more features (laps maybe :O ).
 
 #### To make a course descriptor:
 
 1. Create an `info_target_server_only` entity.
 2. Enable the `KZ | Is Course Descriptor` checkbox.
 3. Give the entity a `Name` aka targetname, which is how other entities will find it, for example `binguscourse`.
-4. Give the course a nice `Course Name` under the `KZ | Course Descriptor` tree, for example `Best Bingus Bever`. If your map has only one course you should name it `Main`.
+4. Give the course a nice `Course Name` under the `KZ | Course Descriptor` tree, for example `Best Bingus Bever`. This will be shown in-game to players, so pick a good one! If your map has only one course you should name it `Main`, people will usually refer to the only course with the map's name.
 5. If you're creating multiple courses, make sure the `Course Number`s are unique
 6. Enable or disable any attributes you want.
 7. Done!
@@ -53,8 +115,6 @@ First you need to create a [trigger_multiple](https://developer.valvesoftware.co
 - You're done!
 
 ![image](https://github.com/user-attachments/assets/4d54a446-730d-4e42-9fe6-38e5e1eb2ea1)
-
-- **Note**: Without Mapping API FGD, start zone and end zone can be defined using trigger_multiple named "timer_startzone" and "timer_endzone" respectively.
 
 #### Things to keep in mind:
 
@@ -81,22 +141,6 @@ Once again, first you need to create a [trigger_multiple](https://developer.valv
 - Like with start and end zones: next, expand the `KZ | Zone` tree and put the targetname of your course descriptor entity in `Course Descriptor`, for example `binguscourse`.
 - Then, if this isn't the first split/checkpoint/stage zone you're making - increment the `Split/Checkpoint/Stage Number` by 1.
 - **IMPORTANT: Split/Stage/Checkpoint Numbers must be consecutive and start from 1! For example: if you have 4 stage zones and 3 checkpoint zones on your course, then all 4 stage zones' `Stage Number`s must be 1, 2, 3 and 4. Same with the 3 checkpoint zones: `Checkpoint Number` on all 3 checkpoint zones, must be 1, 2 and 3, not 1, 2, 4 or 1, 4, 10! The same applies to split zones.**
-
----
-
-## Course starts
-
-Course starts mark where players will be teleported when using the !restart/!r commands. The priority is ordered as below:
-
-- `!r <course name>` command to teleport to the mapper defined start position of the course.
-- `!r` without arguments will prefer your custom start position (!ssp), or the mapper defined start position of the current active course, or the mapper defined start position of the only course of the map (if there is only one course).
-
-To implement course starts, the following are required:
-
-- Create an [info_teleport_destination](https://developer.valvesoftware.com/wiki/Info_teleport_destination "Valve Developer Wiki reference") entity.
-- Name the entity as `timer_start`.
-- Mappers who use the Mapping API is required to mark the corresponding course name (maps made without fgd usage will automatically use course "Main" with "Default" descriptor)
-- Set `Pitch Yaw Roll (Y Z X)` to the angles you wish to teleport the player into.
 
 ---
 
@@ -147,8 +191,6 @@ If you need to reset bhop triggers manually, you can use the `Single bhop reset`
 
 Resets the player's checkpoints when they enter this trigger.
 
-// TODO: remove this? kinda icky ew ew
-
 ### KZ | Trigger Type: Modifiers
 
 Activates multiple different modifiers for the player.
@@ -158,6 +200,7 @@ Activates multiple different modifiers for the player.
 - Disable Teleports: Disables teleporting to checkpoints inside this trigger.
 - Disable Jumpstats: Disables registering jumpstats inside this trigger.
 - Enable Slide: Makes every surface surfable, even floors.
+- Player Gravity: Change the player's gravity while inside the trigger. Can be negative (TODO: check what happens if it's 0). Multiple gravity modifier triggers can be inside each other, the one most recently entered takes priority.
 
 ### KZ | Trigger Type: Anti Bhop
 
